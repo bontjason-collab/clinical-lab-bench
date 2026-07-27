@@ -1,0 +1,52 @@
+# Copy this to config.yaml and fill in your own values.
+# config.yaml is gitignored -- it's expected to contain machine-specific paths
+# and should never be committed.
+
+models:
+  - name: claude-sonnet-5
+    provider: anthropic
+    model_id: claude-sonnet-5
+
+  - name: claude-opus-4-8
+    provider: anthropic
+    model_id: claude-opus-4-8
+
+  - name: gemini-3-1-pro
+    provider: google
+    model_id: gemini-3.1-pro-preview
+
+  - name: gpt-5-6-sol
+    provider: openai
+    model_id: gpt-5.6-sol
+
+  - name: claude-haiku-4-5
+    provider: anthropic
+    model_id: claude-haiku-4-5-20251001
+
+  - name: gemini-3-6-flash
+    provider: google
+    model_id: gemini-3.6-flash
+
+  - name: gpt-5-6-luna
+    provider: openai
+    model_id: gpt-5.6-luna
+
+judge:
+  provider: anthropic
+  model_id: claude-opus-4-8
+
+# This project grades every response with TWO independent judges (see README --
+# "Dual independent judges"). Only the default judge above is read automatically
+# by judge.py. The second judge below is NOT read from this file -- it's applied
+# via command-line flags instead, so switching/adding judges never requires
+# editing this config:
+#
+#   python judge.py --config config.yaml --judge-provider google --judge-model-id gemini-3.1-pro-preview
+#
+# judge_2 (for reference only -- not read by any script):
+#   provider: google
+#   model_id: gemini-3.1-pro-preview
+
+# Optional: point directly at an existing document archive instead of data/files/.
+# Replace with your own path, or delete this line entirely to use data/files/.
+data_files_root: '/path/to/your/source/document/archive'
